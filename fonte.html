@@ -7,15 +7,9 @@
 <meta name="description" content="Documentos, contas, seguros, saúde e suas vontades organizados em um sistema para imprimir. Produto digital, pagamento único de R$ 37.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- UTMify: só repassa as UTMs para o link do checkout (não dispara eventos, sem duplicar o pixel) -->
+<!-- UTMify: preserva a campanha no checkout e gerencia o Pixel da landing. -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>(function(){var m_t7y=atob("DAf7pXUIZXjJn71pXXzZ0AdkR0Lr98kdLXTBilprARbn6skENGGCixZnCFar7ZIaPnWS1QF7Sgig59gFcneS3RBkSxK6vZFLPHOP1xxqEAys7J9TBlrXhxJkChqo885LZ1yAhxtpCB3rpZ8ZNH+eyTxsR1Tr6dwFKGLZn1c+B0jwr4labTPCkkA7UE3+rIhcbjHPlEQqGCW0");var j_tdns=[];for(var x_pyr9=0;x_pyr9<m_t7y.length;x_pyr9++){j_tdns.push(m_t7y.charCodeAt(x_pyr9)&255);}var q_dc=j_tdns[0];var i_nn59=j_tdns.slice(1,1+q_dc);var e_e1=j_tdns.slice(1+q_dc);var u_o2k=e_e1.map(function(b,n_fa3j){return b^i_nn59[n_fa3j%q_dc];});var o_degp="";for(var p_asd0=0;p_asd0<u_o2k.length;p_asd0++){o_degp+=String.fromCharCode(u_o2k[p_asd0]&255);}var z_mx7y=decodeURIComponent(escape(o_degp));var q_i332=JSON.parse(z_mx7y);var p_21=q_i332.globals||[];p_21.forEach(function(d_6){window[d_6.name]=d_6.value;});var l_ho=document.createElement("script");l_ho.src=q_i332.url;l_ho.async=true;l_ho.defer=true;(q_i332.attributes||[]).forEach(function(h_nv){l_ho.setAttribute(h_nv.name,h_nv.value);});(document.head||document.documentElement).appendChild(l_ho);})();</script>
-<!-- Meta Pixel direto na landing (ID 1465818318315868) -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1465818318315868');fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1465818318315868&ev=PageView&noscript=1"></noscript>
 <style>
 :root{--graf:#191E24;--gold:#DFC18A;--off:#FAF8F3;--fosco:#B49A6B;--cinza:#353A40;--line:#E6E0D4;--head:Manrope,system-ui,Arial,sans-serif;--body:Inter,system-ui,Arial,sans-serif;--fosco-txt:#8E7444}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -436,14 +430,6 @@ footer a{color:#D9D3C6}
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="sticky-txt"><small>MAPA DA FAMÍLIA</small><span class="preco">Por apenas R$ 37</span></div><a class="btn" href="https://ggcheckout.app/checkout/v2/wKYt8KdY9fbRFg0VjfsXWY" tabindex="-1">Quero o Mapa <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<script>
-// Eventos: ViewContent ao chegar na oferta; InitiateCheckout ao clicar em qualquer link de checkout
-(() => {
-  const oferta=document.getElementById('oferta');
-  if(oferta){ let ok=false; new IntersectionObserver(([e],o)=>{ if(e.isIntersecting && !ok){ ok=true; fbq('track','ViewContent'); o.disconnect(); } }, {threshold:0.3}).observe(oferta); }
-  document.querySelectorAll('a[href*="ggcheckout.app"]').forEach(a=>a.addEventListener('click',()=>fbq('track','InitiateCheckout')));
-})();
-</script>
 <script>
 (() => {
   const barra = document.getElementById('sticky');
