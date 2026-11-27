@@ -201,13 +201,11 @@ footer a{color:#D9D3C6}
 .sticky{background:#FAF8F3;border-top:1px solid #E6E0D4;box-shadow:0 -6px 18px -10px rgba(25,30,36,.35);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.sticky .sticky-txt{display:flex;flex-direction:column;gap:3px;text-align:left}.sticky .sticky-txt small{font:700 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:1.4px;color:#8E7444}.sticky .preco{font:800 19px/1 Manrope,system-ui,sans-serif;color:#191E24}.sticky .btn{background:linear-gradient(90deg,#B49A6B,#DFC18A);color:#191E24;height:40px;padding:0 18px;border-radius:999px;font:800 13px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 14px -8px rgba(142,116,68,.8)}
 .prova-social{
   position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px 12px;
-  flex-wrap:wrap;
+  display:grid;
+  justify-items:center;
+  gap:8px;
   margin:0 calc(50% - 50vw);
-  padding:16px 20px;
+  padding:12px 12px 14px;
   border-block:1px solid var(--line);
   background-color:var(--off);
   background-image:linear-gradient(rgba(180,154,107,.12) 1px,transparent 1px),
@@ -215,15 +213,52 @@ footer a{color:#D9D3C6}
   background-size:20px 20px;
   background-position:center;
   color:var(--graf);
-  font:700 clamp(14px,3.8vw,16px)/1.35 var(--body);
   text-align:center;
 }
-.prova-social strong{
-  padding:6px 12px;
+.prova-social-avatares{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.prova-social-avatar{
+  display:grid;
+  place-items:center;
+  width:clamp(29px,9vw,36px);
+  aspect-ratio:1;
+  border:2px solid var(--off);
+  border-radius:50%;
+  background:#E8DBCA;
+  font-size:clamp(16px,5.2vw,21px);
+  line-height:1;
+}
+.prova-social-avatar + .prova-social-avatar{
+  margin-left:-8px;
+}
+.prova-social-avatar:nth-child(even){
+  background:#DCE3DB;
+}
+.prova-social-numero{
+  position:relative;
+  margin-left:-5px;
+  padding:7px 12px;
+  border:2px solid var(--off);
   border-radius:999px;
   background:var(--graf);
   color:var(--gold);
-  font:800 15px/1.2 var(--head);
+  font:800 14px/1.2 var(--head);
+}
+.prova-social-legenda{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:2px 8px;
+  margin:0;
+  font:700 clamp(12px,3.3vw,15px)/1.35 var(--body);
+}
+.prova-social-estrelas{
+  color:var(--fosco-txt);
+  letter-spacing:1px;
 }
 </style>
 </head>
@@ -237,7 +272,19 @@ footer a{color:#D9D3C6}
   <div class="w">
     <h1 class="sr">Se amanhã você não pudesse responder, sua família saberia onde está tudo?</h1>
     <img class="hero-img" decoding="async" fetchpriority="high" src="img/hero-gpt.webp" alt="Se amanhã você não pudesse responder, sua família saberia onde está tudo? Mapa da Família: caderno de organização com documentos, saúde, patrimônio e emergência." width="1000" height="1250">
-    <p class="prova-social"><strong><span class="sr">Mais de </span>400<span aria-hidden="true">+</span></strong> <span>pais e filhos satisfeitos</span></p>
+    <div class="prova-social">
+      <div class="prova-social-avatares" aria-hidden="true">
+        <span class="prova-social-avatar">👩🏽</span>
+        <span class="prova-social-avatar">👨🏿</span>
+        <span class="prova-social-avatar">👩🏻</span>
+        <span class="prova-social-avatar">👨🏼</span>
+        <span class="prova-social-avatar">👵🏽</span>
+        <span class="prova-social-avatar">👩🏿</span>
+        <span class="prova-social-avatar">👨🏽</span>
+        <span class="prova-social-numero">400+</span>
+      </div>
+      <p class="prova-social-legenda"><span class="prova-social-estrelas" aria-hidden="true">★★★★★</span> <span>Mais de 400 pais e filhos satisfeitos</span></p>
+    </div>
     <div class="trust" aria-label="Garantias da compra"><div class="trust-trilha"><div class="trust-set"><span>Garantia de 7 dias</span><span>Acesso imediato por e-mail</span><span>Pagamento único, sem mensalidade</span><span>Para imprimir em casa</span></div><div class="trust-set" aria-hidden="true"><span>Garantia de 7 dias</span><span>Acesso imediato por e-mail</span><span>Pagamento único, sem mensalidade</span><span>Para imprimir em casa</span></div></div></div>
     
   </div>
