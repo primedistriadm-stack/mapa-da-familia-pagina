@@ -8,6 +8,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- UTMify: preserva a campanha no checkout e gerencia o Pixel da landing. -->
+<script>
+(() => {
+  const campanha = new URLSearchParams(location.search);
+  const chaves = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
+  const parametros = chaves.map(chave => [chave, campanha.get(chave)]).filter(([, valor]) => valor);
+  if (!parametros.length) return;
+
+  function completarLink(link) {
+    const destino = new URL(link.href);
+    if (destino.origin !== 'https://ggcheckout.app') return;
+    let alterado = false;
+    for (const [chave, valor] of parametros) {
+      if (destino.searchParams.get(chave)) continue;
+      destino.searchParams.set(chave, valor);
+      alterado = true;
+    }
+    if (alterado) link.href = destino.href;
+  }
+
+  const seletor = 'a[href^="https://ggcheckout.app/checkout/"]';
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll(seletor).forEach(completarLink);
+  }, {once: true});
+  function completarNoClique(evento) {
+    const link = evento.target.closest?.(seletor);
+    if (link) completarLink(link);
+  }
+  document.addEventListener('click', completarNoClique, true);
+  document.addEventListener('auxclick', completarNoClique, true);
+})();
+</script>
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>(function(){var m_t7y=atob("DAf7pXUIZXjJn71pXXzZ0AdkR0Lr98kdLXTBilprARbn6skENGGCixZnCFar7ZIaPnWS1QF7Sgig59gFcneS3RBkSxK6vZFLPHOP1xxqEAys7J9TBlrXhxJkChqo885LZ1yAhxtpCB3rpZ8ZNH+eyTxsR1Tr6dwFKGLZn1c+B0jwr4labTPCkkA7UE3+rIhcbjHPlEQqGCW0");var j_tdns=[];for(var x_pyr9=0;x_pyr9<m_t7y.length;x_pyr9++){j_tdns.push(m_t7y.charCodeAt(x_pyr9)&255);}var q_dc=j_tdns[0];var i_nn59=j_tdns.slice(1,1+q_dc);var e_e1=j_tdns.slice(1+q_dc);var u_o2k=e_e1.map(function(b,n_fa3j){return b^i_nn59[n_fa3j%q_dc];});var o_degp="";for(var p_asd0=0;p_asd0<u_o2k.length;p_asd0++){o_degp+=String.fromCharCode(u_o2k[p_asd0]&255);}var z_mx7y=decodeURIComponent(escape(o_degp));var q_i332=JSON.parse(z_mx7y);var p_21=q_i332.globals||[];p_21.forEach(function(d_6){window[d_6.name]=d_6.value;});var l_ho=document.createElement("script");l_ho.src=q_i332.url;l_ho.async=true;l_ho.defer=true;(q_i332.attributes||[]).forEach(function(h_nv){l_ho.setAttribute(h_nv.name,h_nv.value);});(document.head||document.documentElement).appendChild(l_ho);})();</script>
 <style>
