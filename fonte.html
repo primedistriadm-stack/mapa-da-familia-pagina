@@ -165,6 +165,13 @@ summary::after{content:"+";position:absolute;right:4px;top:50%;transform:transla
 details[open] summary::after{content:"−"}
 details p{color:var(--cinza);padding-bottom:18px;margin:0;font-size:15.5px}
 
+.ajuda-whatsapp{max-width:720px;margin:28px auto 0;padding:20px clamp(16px,4vw,28px);border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.ajuda-whatsapp h3{font-size:20px;color:var(--graf)}
+.ajuda-whatsapp p{margin:8px 0 14px;color:var(--cinza);font-size:16px}
+.ajuda-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 16px;border:1px solid #126746;border-radius:10px;color:#126746;font-weight:700;text-decoration:none}
+.ajuda-whatsapp-link:hover,.ajuda-whatsapp-link:focus-visible{background:#eef7f0}
+.ajuda-whatsapp-link:focus-visible{outline:2px solid #126746;outline-offset:3px}
+
 /* 11 fechamento */
 .fecho{background:var(--graf);color:#E9E4DA}
 .fecho h2{color:#FAF8F3;max-width:760px;margin:0 auto 16px}
@@ -468,6 +475,11 @@ footer a{color:#D9D3C6}
       <details><summary>Existe mensalidade?</summary><p>Não. É pagamento único de R$ 37, com acesso imediato.</p></details>
       <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para pedir o reembolso. Basta responder o e-mail da sua compra.</p></details>
     </div>
+    <aside class="ajuda-whatsapp" aria-labelledby="titulo-ajuda-whatsapp">
+      <h3 id="titulo-ajuda-whatsapp">Ficou com alguma dúvida?</h3>
+      <p>Fale com a gente sobre o conteúdo do kit, o pagamento ou como você recebe o material.</p>
+      <a class="ajuda-whatsapp-link" href="https://wa.me/5585996645820?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Mapa%20da%20Fam%C3%ADlia." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a>
+    </aside>
   </div>
 </section>
 
