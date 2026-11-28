@@ -144,7 +144,7 @@ nav{display:flex;justify-content:center;padding:16px 0;border-bottom:1px solid v
 .inclui li{padding:11px 0;border-bottom:1px dashed rgba(180,154,107,.4);color:#E4E9EF;font-size:15.5px}
 .inclui li b{color:#FAF8F3}
 .inclui li span{display:block;font-size:14px;color:#B9C4D0}
-.total{padding:8px 0 18px}
+.total{padding:8px 0 18px;scroll-margin-top:20px}
 .total .por{font:800 74px/1 var(--head);color:var(--gold);letter-spacing:-2px}
 .total .por small{font:700 24px var(--body);vertical-align:top;margin-right:6px;position:relative;top:10px}
 .total .obs{font-size:14px;color:#B9C4D0}.total .de{color:#B9C4D0;font-size:15px;margin-bottom:4px}.total .de s{color:#7F8B99}.price s{color:#9AA0A6;font:600 22px var(--body)}.sticky div s{color:#8A8478}
@@ -425,7 +425,7 @@ footer a{color:#D9D3C6}
         <li><b>Planilha editável</b><span>Para preencher no computador, uma aba por seção.</span></li>
         <li><b>Etiquetas para a pasta</b><span>33 etiquetas para identificar cada seção.</span></li>
       </ul>
-      <div class="total"><div class="de">De <s>R$ 147</s></div><div class="por">R$ 37</div><div class="obs">pagamento único · acesso imediato por e-mail</div></div>
+      <div class="total" id="preco" tabindex="-1"><div class="de">De <s>R$ 147</s></div><div class="por">R$ 37</div><div class="obs">pagamento único · acesso imediato por e-mail</div></div>
       <a class="cta" href="https://ggcheckout.app/checkout/v2/wKYt8KdY9fbRFg0VjfsXWY">Quero meu Mapa da Família<small>Acesso imediato · Garantia de 7 dias</small></a>
       <div class="pay"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span></div>
     </div>
@@ -460,19 +460,19 @@ footer a{color:#D9D3C6}
   </div>
 </footer>
 
-<div class="sticky" id="sticky" aria-hidden="true"><div class="sticky-txt"><small>MAPA DA FAMÍLIA</small><span class="preco">Por apenas R$ 37</span></div><a class="btn" href="https://ggcheckout.app/checkout/v2/wKYt8KdY9fbRFg0VjfsXWY" tabindex="-1">Quero o Mapa <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="sticky" id="sticky" aria-hidden="true"><div class="sticky-txt"><small>MAPA DA FAMÍLIA</small><span class="preco">Por apenas R$ 37</span></div><a class="btn" href="#preco" tabindex="-1">Quero o Mapa <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <script>
 (() => {
   const barra = document.getElementById('sticky');
-  const oferta = document.getElementById('oferta');
-  let ofertaVisivel = false;
+  const preco = document.getElementById('preco');
+  let precoVisivel = false;
   const atualiza = () => {
-    const mostrar = !ofertaVisivel;
+    const mostrar = !precoVisivel;
     barra.classList.toggle('show', mostrar);
     barra.setAttribute('aria-hidden', String(!mostrar));
     barra.querySelector('.btn').tabIndex = mostrar ? 0 : -1;
   };
-  new IntersectionObserver(([e]) => { ofertaVisivel = e.isIntersecting; atualiza(); }, { threshold: 0.15 }).observe(oferta);
+  new IntersectionObserver(([e]) => { precoVisivel = e.isIntersecting; atualiza(); }, { threshold: 0.15 }).observe(preco);
   atualiza();
 })();
 </script>
