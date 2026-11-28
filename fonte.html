@@ -81,11 +81,6 @@ nav{display:flex;justify-content:center;padding:16px 0;border-bottom:1px solid v
 .hero-img{display:block;width:100vw;max-width:none;height:auto;margin:0 calc(50% - 50vw) 0;border-radius:0;box-shadow:none}
 .hero-oferta{max-width:440px;margin:12px auto 24px}
 .hero-oferta p{margin:8px 0 0;color:var(--cinza);font-size:13px}
-.amostra{padding:26px 0 28px;background:#fff}
-.amostra figure{max-width:460px;margin:0 auto}
-.amostra img{display:block;width:100%;height:auto;aspect-ratio:620/490;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px}
-.amostra figcaption{margin:10px auto 0;color:var(--cinza);font-size:15px}
-.amostra figcaption strong{display:block;color:var(--graf);font-size:16px}
 @media(max-width:899px){html{overflow-x:clip}}
 .price{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:24px 0 16px;font-family:var(--head)}
 .price strong{font:800 44px var(--head);color:var(--graf)}
@@ -336,30 +331,8 @@ footer a{color:#D9D3C6}
   </div>
 </header>
 
-<section class="amostra" aria-label="Prévia do Mapa da Família">
-  <div class="w">
-    <figure>
-      <img src="img/p-docs.webp" alt="Ficha de documentos pessoais com campos para anotar o número e onde guardar cada original." width="620" height="490" loading="lazy" decoding="async">
-      <figcaption><strong>Página real do kit</strong> Anote onde estão os documentos que sua família pode precisar encontrar.</figcaption>
-    </figure>
-  </div>
-</section>
-<!-- 02 · DOR -->
-<section class="dor">
-  <div class="w">
-    <div class="eyebrow">Você já passou por isso?</div>
-    <h2>Hoje, só você sabe onde as coisas estão</h2>
-    <ul class="dor-list">
-      <li>Documentos espalhados pela casa.</li>
-      <li>Contas e seguros que só uma pessoa conhece.</li>
-      <li>Família sem saber onde encontrar nada.</li>
-      <li>Burocracia no pior momento.</li>
-    </ul>
-  </div>
-</section>
-
 <!-- 04 · POR DENTRO -->
-<section>
+<section id="veja-por-dentro">
   <div class="w">
     <div class="eyebrow">Veja por dentro</div>
     <h2>As páginas reais do seu Mapa</h2>
@@ -380,6 +353,20 @@ footer a{color:#D9D3C6}
       <figure aria-hidden="true"><img width="620" height="878" src="img/p-saude.webp" alt="Página Saúde" loading="lazy"><figcaption>Saúde</figcaption></figure>
       <figure aria-hidden="true"><img width="760" height="1076" src="img/pagina-contatos.webp" alt="Página Contatos importantes" loading="lazy"><figcaption>Contatos importantes</figcaption></figure>
       <figure aria-hidden="true"><img width="760" height="1076" src="img/pagina-72h.webp" alt="Guia das primeiras 72 horas" loading="lazy"><figcaption>Guia das 72 horas</figcaption></figure></div></div></div>
+  </div>
+</section>
+
+<!-- 02 · DOR -->
+<section class="dor">
+  <div class="w">
+    <div class="eyebrow">Você já passou por isso?</div>
+    <h2>Hoje, só você sabe onde as coisas estão</h2>
+    <ul class="dor-list">
+      <li>Documentos espalhados pela casa.</li>
+      <li>Contas e seguros que só uma pessoa conhece.</li>
+      <li>Família sem saber onde encontrar nada.</li>
+      <li>Burocracia no pior momento.</li>
+    </ul>
   </div>
 </section>
 
